@@ -37,6 +37,7 @@ test("renderiza la experiencia anatómica de UMA en español", async () => {
   assert.match(html, /Explorar/);
   assert.match(html, /Exploración/);
   assert.match(html, /Movimientos/);
+  assert.match(html, /Anatomía en vivo/);
   assert.match(html, /Biblioteca de órganos/);
   assert.match(html, /Corazón/);
   assert.match(html, /Datos esenciales/);

@@ -46,6 +46,33 @@
       "files": [
         "public/licenses/Cormorant-Garamond-OFL.txt"
       ]
+    },
+    {
+      "id": "nyxera-anatomy",
+      "source": "https://raw.githubusercontent.com/Nyxera0x/anatomy/72b6016218c2baf768d515b6413506254ed7fa20/LICENSE",
+      "retrievedOn": "2026-12-01",
+      "sha256": "d3beffbef04e4e219aaa59b8606218cd7f8cc846242b08e7c732ad8dc4cc63e5",
+      "files": [
+        "public/live-anatomy/LICENSE.txt"
+      ]
+    },
+    {
+      "id": "instrument-serif",
+      "source": "https://raw.githubusercontent.com/google/fonts/5e0122a40050ed2cc20e9d5c387d19dd13c6c69f/ofl/instrumentserif/OFL.txt",
+      "retrievedOn": "2026-12-01",
+      "sha256": "129ed7618959716959f2941fdd5b49e0ad6e6c1d78726761786a00253d865521",
+      "files": [
+        "public/licenses/Instrument-Serif-OFL.txt"
+      ]
+    },
+    {
+      "id": "chivo-mono",
+      "source": "https://raw.githubusercontent.com/google/fonts/666a246e7f7b694a9ee186e47c294e5e86d5de29/ofl/chivomono/OFL.txt",
+      "retrievedOn": "2026-12-01",
+      "sha256": "c9b69fa18c372df2b187b49efc57b1ea643b86a938e5af32f6b5a7af1017c891",
+      "files": [
+        "public/licenses/Chivo-Mono-OFL.txt"
+      ]
     }
   ],
   "unchangedCopies": [
