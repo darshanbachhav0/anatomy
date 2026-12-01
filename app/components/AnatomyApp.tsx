@@ -32,6 +32,7 @@ import { matchesSearch } from "../lib/search";
 
 const DentalView = lazy(() => import("./dental/DentalView"));
 const StudyAtlasView = lazy(() => import("./study-atlas/StudyAtlasView"));
+const LiveAnatomyView = lazy(() => import("./live-anatomy/LiveAnatomyView"));
 const EchoView = lazy(() => import("./echo/EchoView"));
 
 export function AnatomyApp() {
@@ -99,6 +100,7 @@ export function AnatomyApp() {
     dental: "Odontología",
     exploration: "Exploración",
     movements: "Movimientos",
+    live: "Anatomía en vivo",
     echo: "Ecocardiografía",
     lessons: "Lecciones",
     library: "Biblioteca",
@@ -236,6 +238,8 @@ export function AnatomyApp() {
         <Suspense fallback={<section className="content-view" role="status">Cargando el simulador anatómico…</section>}>
           <StudyAtlasView key={activeView} mode={activeView === "movements" ? "motion" : "explore"} />
         </Suspense>
+      ) : activeView === "live" ? (
+        <Suspense fallback={<section className="content-view" role="status">Cargando anatomía en vivo…</section>}><LiveAnatomyView /></Suspense>
       ) : activeView === "lessons" ? (
         <LessonsView
           selectedOrganId={organId}

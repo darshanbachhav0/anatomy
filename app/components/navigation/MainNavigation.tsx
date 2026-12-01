@@ -1,10 +1,11 @@
-import { Activity, BookOpen, Compass, HeartPulse, LibraryBig, Scan, Smile } from "lucide-react";
+import { Activity, BookOpen, Compass, Dumbbell, HeartPulse, LibraryBig, Scan, Smile } from "lucide-react";
 
 export type MainView =
   | "explore"
   | "dental"
   | "exploration"
   | "movements"
+  | "live"
   | "echo"
   | "lessons"
   | "library"
@@ -18,6 +19,7 @@ const ITEMS = [
   { id: "dental", label: "Odontología", icon: Smile },
   { id: "exploration", label: "Exploración", icon: Scan },
   { id: "movements", label: "Movimientos", icon: Activity },
+  { id: "live", label: "Anatomía en vivo", icon: Dumbbell },
   { id: "echo", label: "Ecocardiografía", icon: HeartPulse },
   { id: "lessons", label: "Lecciones", icon: BookOpen },
   { id: "library", label: "Biblioteca", icon: LibraryBig },
@@ -54,7 +56,7 @@ export function MobileNavigation({ active, onNavigate }: { active: MainView; onN
           aria-label={label}
           aria-current={active === id ? "page" : undefined}
         >
-          <Icon size={18} /><span>{id === "dental" ? "Dental" : label}</span>
+          <Icon size={18} /><span>{id === "dental" ? "Dental" : id === "live" ? "En vivo" : label}</span>
         </button>
       ))}
     </nav>
