@@ -8,8 +8,9 @@ This is an internal record, not served with the site. The pages, clips, posters 
 - **Retheming:** the pages use the UMA theme. The accent is UMA pink (`#e5154f`) and the light canvas is `#f6f6f8`. Text is set in DM Sans and headings in Cormorant Garamond, both served from `public/live-anatomy/fonts/`. They replace the original Inter and Instrument Serif, which were inlined as base64, and the Chivo Mono site-bar font. JetBrains Mono, used for the small numbers drawn on the video, is still inlined.
 - **Site bar:** replaced by a UMA bar that holds a home link ("Anatomía en vivo"), the keyboard hint, the movement code and the ← → arrows.
 - **Links:** site-root links now point to the local files (`index.html`, `push-up.html`, …).
-- **Landing page:** `index.html` was rebuilt in the UMA style with the same English text, cards and order.
-- **Unchanged:** the English teaching text, the tracked data, the clips, the posters, the card images and the interaction code. The only code changes are the colours, and that the dark marks on the accent (play icon, selected hotspot cross, angle chip) are now white.
+- **Landing page:** `index.html` was rebuilt in the UMA style with the same cards and order.
+- **Spanish translation:** all visible text is in Spanish (`lang="es"`): the landing page, the titles and descriptions, the site bar, the chapter names, titles and texts, the hotspot labels, the inspector names, facts and row labels, the words drawn on the canvases, the status words and the tissue names. Anatomy terms follow the platform's usage (cúbito, olécranon, astrágalo, gastrocnemio, sóleo, deltoides, retináculo flexor, tenar). Internal keys (hotspot anchors, tour picks, finger names) stay in English because the code looks them up. Numbers keep a decimal point, as in the original.
+- **Unchanged:** the tracked data, the measurements quoted in the text, the clips, the posters, the card images and the interaction code. The only code changes are the colours, that the dark marks on the accent (play icon, selected hotspot cross, angle chip) are now white, and the translated strings.
 
 ## Licenses
 
