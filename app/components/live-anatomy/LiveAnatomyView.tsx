@@ -5,8 +5,8 @@ import { ExternalLink, Maximize2, RotateCcw } from "lucide-react";
 import "../study-atlas/study-atlas.css";
 import "./live-anatomy.css";
 
-// The five Nyxera Anatomy movement pages are served unchanged from public/live-anatomy/
-// (only their site-root links were pointed at the local copies). See ATTRIBUTION.md there.
+// The five movement pages are static files in public/live-anatomy/, rethemed for UMA.
+// Their source, license and changes are recorded in compliance/live-anatomy-source.md.
 const VIEWER_URL = "/live-anatomy/index.html";
 
 export default function LiveAnatomyView() {
@@ -35,7 +35,7 @@ export default function LiveAnatomyView() {
       <iframe
         key={attempt}
         src={VIEWER_URL}
-        title="Nyxera Anatomy: movimientos disecados en vivo (en inglés)"
+        title="Anatomía en vivo: movimientos disecados (en inglés)"
         lang="en"
         allowFullScreen
         onLoad={() => setStatus("ready")}
@@ -48,8 +48,7 @@ export default function LiveAnatomyView() {
       </div>}
     </div>
     <p className="study-atlas-note">
-      Contenido original de <a href="https://github.com/Nyxera0x/anatomy" target="_blank" rel="noopener noreferrer">Nyxera Anatomy</a> (@Nyxera0x), en inglés y sin modificar.
-      Los especímenes se generaron con modelos de imagen y video y se midieron sobre la imagen: son material educativo, no disecciones reales.
+      Material educativo en inglés. Los especímenes se generaron con modelos de imagen y video y se midieron sobre la imagen: no son disecciones reales.
     </p>
   </section>;
 }

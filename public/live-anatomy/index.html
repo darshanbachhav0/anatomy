@@ -1,58 +1,42 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" as="font" type="font/woff2" href="fonts/instrument-serif-400.woff2" crossorigin>
-<title>Nyxera Anatomy · cut a movement open</title>
+<link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-latin.woff2" crossorigin>
+<title>Anatomía en vivo · UMA</title>
 <meta name="description" content="Five movements cut open: generated as anatomy specimens, tracked frame by frame. Drag the joint, click a muscle, watch it work.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Nyxera Anatomy"><meta property="og:title" content="Nyxera Anatomy · cut a movement open"><meta property="og:description" content="Five movements cut open: generated as anatomy specimens, tracked frame by frame. Drag the joint, click a muscle, watch it work.">
-<meta property="og:image" content="https://nyxera-anatomy.vercel.app/og/index.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://nyxera-anatomy.vercel.app/">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Nyxera0x"><meta name="twitter:title" content="Nyxera Anatomy · cut a movement open"><meta name="twitter:description" content="Five movements cut open: generated as anatomy specimens, tracked frame by frame. Drag the joint, click a muscle, watch it work."><meta name="twitter:image" content="https://nyxera-anatomy.vercel.app/og/index.png">
-<meta name="theme-color" content="#f6f2e9"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23f2692e%22%2F%3E%3Cpath%20d%3D%22M22.5%2010.2A9%209%200%201%200%2024.6%2019%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2223.6%22%20cy%3D%2212.6%22%20r%3D%222.6%22%20fill%3D%22%2313201a%22%2F%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#e5154f"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-400.woff2) format("woff2")}
-@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-400i.woff2) format("woff2")}
-@font-face{font-family:"Chivo Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/chivo-mono-500.woff2) format("woff2")}
-:root{--nx-g:#f2692e;--nx-gd:#c2410c;--nx-gl:#fde9dc;--nx-paper:#f6f2e9;--nx-paper2:#ede6d7;--nx-card:#fffdf7;--nx-ink:#13201a;--nx-mute:#6a695e;--nx-line:#e1d9c9}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url(fonts/dm-sans-latin.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/cormorant-garamond-latin.woff2) format("woff2")}
+:root{--uma-pink:#e5154f;--uma-pink-dark:#a90035;--uma-pink-soft:#fff0f4;--lavender:#8a123c;--ink:#171317;--muted:#716a70;--line:rgba(33,24,29,.12);--shadow:0 18px 48px rgba(56,15,30,.08);
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--nx-paper);color:#13201a;font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 520px at 100% -10%,rgba(242,105,46,.13),transparent 70%),radial-gradient(700px 420px at -10% 0%,rgba(242,105,46,.07),transparent 70%)}
-main{width:min(1140px,100% - 40px);margin:0 auto;padding:22px 0 56px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.nx-mark{display:flex;align-items:center;gap:10px;font:400 27px/1 "Instrument Serif",ui-serif,Georgia,"Times New Roman",serif;color:#13201a;text-decoration:none}
-.nx-mark i{font-style:italic;color:var(--nx-gd)}
-
-.nx-badges{display:flex;gap:6px;align-items:center}
-.nx-badges a{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;font:500 12px/1 "Chivo Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
-.nx-badges a.nx-x{color:#13201a;border:1px solid var(--nx-line);background:var(--nx-card)}
-.nx-badges a.nx-x:hover{border-color:#13201a}
-.nx-badges a.nx-cut{color:#fff;background:#13201a;border:1px solid #13201a}
-.nx-badges a.nx-cut em{font-style:normal;opacity:.6}
-.nx-badges a.nx-cut:hover{background:var(--nx-gd);border-color:var(--nx-gd)}
-.kicker{margin:64px 0 0;font:500 12px "Chivo Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--nx-gd);display:flex;align-items:center;gap:8px}
-.kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:#f2692e;box-shadow:0 0 0 4px rgba(242,105,46,.18)}
-h1{font:400 clamp(52px,8.4vw,104px)/.92 "Instrument Serif",ui-serif,Georgia,"Times New Roman",serif;letter-spacing:-.02em;margin:14px 0 18px}
-h1 i{color:var(--nx-gd)}
-.lede{font-size:18px;line-height:1.55;color:#3f463f;max-width:640px;margin:0}
+html{background:#ececef}
+body{margin:0;min-width:320px;color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(circle at 12% 4%,rgba(229,21,79,.08),transparent 30%),radial-gradient(circle at 88% 24%,rgba(229,21,79,.045),transparent 26%),linear-gradient(145deg,#f4f4f6,#fff 48%,#f1f1f4);background-attachment:fixed}
+main{width:min(1140px,100% - 40px);margin:0 auto;padding:30px 0 56px}
+.kicker{margin:0;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--uma-pink-dark);display:flex;align-items:center;gap:9px}
+.kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--uma-pink);box-shadow:0 0 0 4px rgba(229,21,79,.16)}
+h1{font:600 clamp(48px,7.6vw,92px)/.94 var(--serif);letter-spacing:-.025em;margin:14px 0 16px}
+h1 i{color:var(--uma-pink)}
+.lede{font-size:17px;line-height:1.6;color:var(--muted);max-width:660px;margin:0}
 .howto{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
-.howto li{font:500 12px "Chivo Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:8px 12px;border-radius:999px;background:var(--nx-card);border:1px solid var(--nx-line);color:#3f463f}
-.howto b{color:var(--nx-gd);font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
-.card{display:flex;flex-direction:column;background:var(--nx-card);border-radius:20px;color:inherit;text-decoration:none;overflow:hidden;box-shadow:0 0 0 1px var(--nx-line),0 1px 2px rgba(30,40,25,.04);transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translateY(-3px);box-shadow:0 0 0 1.5px #f2692e,0 16px 36px rgba(60,30,10,.12)}
+.howto li{font:500 12px var(--sans);padding:8px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.howto b{color:var(--uma-pink);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.card{display:flex;flex-direction:column;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:20px;color:inherit;text-decoration:none;overflow:hidden;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:rgba(229,21,79,.55);box-shadow:0 0 0 1px rgba(229,21,79,.35),0 20px 44px rgba(56,15,30,.14);outline:none}
 .pic{aspect-ratio:1/1;background:#0b0c0d;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .card:hover .pic img{transform:scale(1.035)}
-.txt{padding:14px 18px 18px;flex:1;display:flex;flex-direction:column}
-.code{font:500 11px "Chivo Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--nx-gd)}
-.name{font:400 34px/1 "Instrument Serif",ui-serif,Georgia,"Times New Roman",serif;margin:6px 0 6px}
-.txt p{margin:0 0 14px;color:#4b5249;font-size:14px;line-height:1.5}
-.go{margin-top:auto;font:600 13px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#13201a}
-.go b{color:#f2692e;display:inline-block;transition:transform .18s}
+.txt{padding:15px 18px 18px;flex:1;display:flex;flex-direction:column}
+.code{font:700 11px var(--sans);letter-spacing:.12em;color:var(--uma-pink)}
+.name{font:600 32px/1 var(--serif);margin:6px 0 8px}
+.txt p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5}
+.go{margin-top:auto;font:700 13px var(--sans);color:var(--uma-pink-dark)}
+.go b{color:var(--uma-pink);display:inline-block;transition:transform .18s}
 .card:hover .go b{transform:translateX(4px)}
-footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--nx-line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--nx-mute)}
-footer a{color:#13201a;text-underline-offset:3px}
 @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){main{width:100%;padding:14px 14px 40px}.nx-badges a{height:34px;width:34px;padding:0;justify-content:center}.nx-badges a span{display:none}.kicker{margin-top:40px}.lede{font-size:16px}.grid{grid-template-columns:1fr;gap:12px;margin-top:36px}.name{font-size:28px}}
+@media (max-width:560px){main{width:100%;padding:20px 14px 40px}.lede{font-size:15.5px}.grid{grid-template-columns:1fr;gap:12px;margin-top:30px}.name{font-size:28px}}
 </style></head><body><main>
-<div class="top"><a class="nx-mark" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#f2692e"/><path d="M22.5 10.2A9 9 0 1 0 24.6 19" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="23.6" cy="12.6" r="2.6" fill="#13201a"/></svg><span>Nyxera <i>Anatomy</i></span></a><span class="nx-badges"><a class="nx-x" href="https://x.com/Nyxera0x" target="_blank" rel="noopener" title="Nyxera on X"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z"/></svg><span>@Nyxera0x</span></a><a class="nx-cut" href="https://github.com/Nyxera0x/anatomy" target="_blank" rel="noopener" title="anatomy, the open-source skill this is built with"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span><em>built with</em> anatomy</span></a></span></div>
 <div class="kicker">Live anatomy</div>
 <h1>Cut a movement <i>open.</i></h1>
 <p class="lede">Five movements, generated as anatomy specimens and tracked frame by frame. Every angle and millimetre on each page is read off the picture: the lever on the push-up, the calf raise and the lateral raise, each fingertip on the fist.</p>
@@ -73,5 +57,4 @@ footer a{color:#13201a;text-underline-offset:3px}
     <div class="pic"><img src="cards/fist.webp" alt="Fist" loading="lazy" width="720" height="720"></div>
     <div class="txt"><div class="code">ANAT-05</div><div class="name">Fist</div><p>A hand cut open closes into a fist. Every fingertip is tracked on its own: the middle one drops 78 mm.</p><span class="go">Open it <b>→</b></span></div>
   </a></div>
-<footer><span>Built with <a href="https://github.com/Nyxera0x/anatomy" target="_blank" rel="noopener">anatomy</a>, the open-source skill.</span><span>Made by <a href="https://x.com/Nyxera0x" target="_blank" rel="noopener">@Nyxera0x</a></span></footer>
 </main></body></html>
