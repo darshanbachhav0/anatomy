@@ -179,8 +179,14 @@ test("Anatomía en vivo usa el tema UMA y no muestra marcas de terceros", async 
     assert.match(page, /#e5154f/, pages[i]);
     assert.match(page, /fonts\/dm-sans-latin\.woff2/, pages[i]);
     assert.match(page, /<link rel="icon" href="\/favicon\.svg"/, pages[i]);
+    // The section is in Spanish: no English interface text may come back with a future copy of the pages.
+    assert.match(page, /<html lang="es">/, pages[i]);
+    assert.doesNotMatch(page, /Tap to play|'Overview'|OVERVIEW|TISSUE MAP|'PLAYING'|'PAUSED'|cut open|Open it|>selected</, pages[i]);
   }
+  assert.match(html[0], /Abrir <b>→<\/b>/);
+  assert.match(html[1], /Toca para reproducir/);
   assert.doesNotMatch(view, /nyxera|github\.com/i);
+  assert.doesNotMatch(view, /en inglés|lang="en"/);
   // MIT requires its notice to stay with the copied code, even with the visible credit removed.
   assert.match(license, /Permission is hereby granted/);
 });

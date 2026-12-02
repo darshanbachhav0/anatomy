@@ -5,7 +5,7 @@ import { ExternalLink, Maximize2, RotateCcw } from "lucide-react";
 import "../study-atlas/study-atlas.css";
 import "./live-anatomy.css";
 
-// The five movement pages are static files in public/live-anatomy/, rethemed for UMA.
+// The five movement pages are static files in public/live-anatomy/, rethemed for UMA and translated to Spanish.
 // Their source, license and changes are recorded in compliance/live-anatomy-source.md.
 const VIEWER_URL = "/live-anatomy/index.html";
 
@@ -35,8 +35,7 @@ export default function LiveAnatomyView() {
       <iframe
         key={attempt}
         src={VIEWER_URL}
-        title="Anatomía en vivo: movimientos disecados (en inglés)"
-        lang="en"
+        title="Anatomía en vivo: movimientos disecados"
         allowFullScreen
         onLoad={() => setStatus("ready")}
         onError={() => setStatus("error")}
@@ -48,7 +47,7 @@ export default function LiveAnatomyView() {
       </div>}
     </div>
     <p className="study-atlas-note">
-      Material educativo en inglés. Los especímenes se generaron con modelos de imagen y video y se midieron sobre la imagen: no son disecciones reales.
+      Material educativo. Los especímenes se generaron con modelos de imagen y video y se midieron sobre la imagen: no son disecciones reales.
     </p>
   </section>;
 }

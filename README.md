@@ -35,7 +35,7 @@ Students can examine structures from different angles, explore their relationshi
 | **Explorar** | Inspect 3D organs with rotation, zoom, anatomical points of interest, illustrations, and supporting explanations. |
 | **Exploración** | Explore whole-body anatomy through systems, male and female configurations, structure selection, isolation, opacity, and section controls. |
 | **Movimientos** | Study anatomical movement with searchable animations, regional filters, playback controls, speed adjustment, and a timeline. |
-| **Anatomía en vivo** | Five movements cut open and tracked frame by frame (biceps curl, push-up, calf raise, lateral raise, fist), in the UMA theme. Drag the joint, click a muscle or tendon, and slide the tissue divider. |
+| **Anatomía en vivo** | Five movements cut open and tracked frame by frame (biceps curl, push-up, calf raise, lateral raise, fist), in Spanish and in the UMA theme. Drag the joint, click a muscle or tendon, and slide the tissue divider. |
 | **Odontología** | Examine teeth, internal dental anatomy, layers, and sections through an integrated 3D dental viewer. |
 | **Ecocardiografía** | Practice with an echocardiography simulator, educational guidance, clinical video examples, and reference calculators. |
 | **Lecciones** | Work through organ-focused learning material and quizzes, with lesson completion and saved scores. |
