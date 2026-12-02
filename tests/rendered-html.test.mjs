@@ -166,3 +166,21 @@ test("la biblioteca enlaza libros y artículos de investigación para cada órga
   assert.match(library, /Bibliografía/);
   assert.match(library, /\{ id: "papers", label: "Artículos" \}/);
 });
+
+test("Anatomía en vivo usa el tema UMA y no muestra marcas de terceros", async () => {
+  const pages = ["index", "biceps-curl", "push-up", "calf-raise", "lateral-raise", "fist"];
+  const [view, license, ...html] = await Promise.all([
+    readFile(new URL("../app/components/live-anatomy/LiveAnatomyView.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../public/live-anatomy/LICENSE.txt", import.meta.url), "utf8"),
+    ...pages.map((page) => readFile(new URL(`../public/live-anatomy/${page}.html`, import.meta.url), "utf8")),
+  ]);
+  for (const [i, page] of html.entries()) {
+    assert.doesNotMatch(page, /nyxera|github\.com|x\.com|vercel|built with|Instrument Serif|#ff8a3d/i, pages[i]);
+    assert.match(page, /#e5154f/, pages[i]);
+    assert.match(page, /fonts\/dm-sans-latin\.woff2/, pages[i]);
+    assert.match(page, /<link rel="icon" href="\/favicon\.svg"/, pages[i]);
+  }
+  assert.doesNotMatch(view, /nyxera|github\.com/i);
+  // MIT requires its notice to stay with the copied code, even with the visible credit removed.
+  assert.match(license, /Permission is hereby granted/);
+});

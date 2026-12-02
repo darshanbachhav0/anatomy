@@ -57,21 +57,12 @@
       ]
     },
     {
-      "id": "instrument-serif",
-      "source": "https://raw.githubusercontent.com/google/fonts/5e0122a40050ed2cc20e9d5c387d19dd13c6c69f/ofl/instrumentserif/OFL.txt",
+      "id": "jetbrains-mono",
+      "source": "https://raw.githubusercontent.com/google/fonts/2e05c1cf00a6e4f40a4b931600a90881c26e15cd/ofl/jetbrainsmono/OFL.txt",
       "retrievedOn": "2026-12-01",
-      "sha256": "129ed7618959716959f2941fdd5b49e0ad6e6c1d78726761786a00253d865521",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
       "files": [
-        "public/licenses/Instrument-Serif-OFL.txt"
-      ]
-    },
-    {
-      "id": "chivo-mono",
-      "source": "https://raw.githubusercontent.com/google/fonts/666a246e7f7b694a9ee186e47c294e5e86d5de29/ofl/chivomono/OFL.txt",
-      "retrievedOn": "2026-12-01",
-      "sha256": "c9b69fa18c372df2b187b49efc57b1ea643b86a938e5af32f6b5a7af1017c891",
-      "files": [
-        "public/licenses/Chivo-Mono-OFL.txt"
+        "public/licenses/JetBrains-Mono-OFL.txt"
       ]
     }
   ],
